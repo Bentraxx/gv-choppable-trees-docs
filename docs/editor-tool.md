@@ -12,6 +12,7 @@ Right-click **skeletal mesh trees** or **folders** in the Content Browser and op
 
 When a folder is selected, all skeletal meshes below it are processed; branch, twig and foliage parts of Nanite
 assemblies are skipped automatically. To process only some trees, select them (or their folders) yourself.
+**Static mesh trees are not supported:** the menu is not shown for them, and folders skip them.
 
 Jobs run in the background: the editor stays usable, progress is shown in the Output Log. Long PVE exports (big
 trees) can take a few minutes per tree. At the end a report window opens; the report is also saved as a text file
