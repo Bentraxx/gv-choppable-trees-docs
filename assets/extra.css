@@ -5,3 +5,10 @@
 .md-typeset table:not([class]) td:first-child { white-space: nowrap; }
 /* Logo in der Kopfzeile etwas groesser */
 .md-header__button.md-logo img { height: 2rem; }
+/* Nachtmodus: Schrift fast weiss statt grau */
+[data-md-color-scheme="slate"] {
+  --md-default-fg-color:          hsla(0, 0%, 96%, 1);
+  --md-default-fg-color--light:   hsla(0, 0%, 88%, 1);
+  --md-default-fg-color--lighter: hsla(0, 0%, 70%, 1);
+  --md-typeset-color:             hsla(0, 0%, 96%, 1);
+}
