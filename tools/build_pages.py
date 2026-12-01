@@ -1,0 +1,148 @@
+"""Erzeugt die Doku-Seiten (docs/*.md) aus der Plugin-Doku.
+
+Quelle (Master): Plugins/GVChoppableTrees/Docs/GVChoppableTrees_Documentation.md (5.9).
+Die Unterschiede der 5.8-Fassung werden hier als Hinweise eingefuegt (PATCHES).
+Aufruf:  .venv\\Scripts\\python tools\\build_pages.py   (aus Docs/Website)
+"""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+SRC = ROOT / "Plugins/GVChoppableTrees/Docs/GVChoppableTrees_Documentation.md"
+OUT = Path(__file__).resolve().parents[1] / "docs"
+
+# Kapitelnummer -> (Datei, Seitentitel)
+PAGES = {
+    "1": ("overview.md", "Overview"),
+    "2": ("requirements.md", "Requirements and installation"),
+    "3": ("demo-map.md", "Demo map"),
+    "4": ("own-level.md", "Adding tree felling to your own level"),
+    "5": ("editor-tool.md", "Making your own trees choppable"),
+    "6": ("reports.md", "Reading the tool reports"),
+    "7": ("chop-tree-sets.md", "Chop Tree Sets"),
+    "8": ("settings.md", "Settings"),
+    "9": ("packaging.md", "Packaging your game"),
+    "10": ("multiplayer.md", "Multiplayer"),
+    "11": ("where-things-are.md", "Where things are"),
+    "12": ("limitations.md", "Limitations and performance"),
+    "13": ("troubleshooting.md", "Troubleshooting"),
+    "14": ("credits.md", "Credits"),
+}
+
+NOTE_58 = '!!! info "Unreal Engine 5.8"\n'
+
+# (alter Text, neuer Text) - jede Ersetzung muss genau einmal greifen
+PATCHES = [
+    ("**Engine:** Unreal Engine 5.9, Windows (Win64).",
+     "**Engine:** Unreal Engine 5.8 or 5.9, Windows (Win64). Fab delivers the matching plugin version for your engine."),
+    ("The tool also uses PVE graphs to straighten or rebuild PVE trees. |",
+     "The tool also uses PVE graphs to straighten or rebuild PVE trees (Unreal Engine 5.9 only). |"),
+    ("marked *Experimental* in UE 5.9.", "marked *Experimental* in UE 5.8 and 5.9."),
+    ("the skipped trees can be converted later with *Make Choppable*. |",
+     "the skipped trees can be converted later with *Make Choppable*. **Unreal Engine 5.9 only** (not shown in 5.8). |"),
+    ("- Straightening and rebuilding need the tree's **PVE graph** next to the mesh.",
+     "- Straightening and rebuilding need the tree's **PVE graph** next to the mesh and are **only available in Unreal\n"
+     "  Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplant library trees are choppable than in 5.9."),
+]
+
+# Zusaetzliche Bloecke am Ende eines Abschnitts (Ueberschrift -> Text)
+APPEND = {
+    "1. Overview": NOTE_58 +
+        "    The 5.8 version has the same gameplay, Greenleaf Vision pack support and editor tool, except that the tool\n"
+        "    cannot rebuild trees from their PVE graph in 5.8 (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)).\n",
+    "5.2 As it is, or rebuilt": NOTE_58 +
+        "    Rebuilding a tree needs the scripting interface of the Procedural Vegetation Editor, which exists from Unreal\n"
+        "    Engine 5.9. In 5.8 trees are never rebuilt: trees that would need it are refused with *\"needs Unreal Engine 5.9\n"
+        "    or newer (PVE graph)\"*, and *Make Choppable (Skip Rebuilt Trees)* is not shown. Trees with Nanite foliage\n"
+        "    assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.\n"
+        "    Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).\n",
+}
+
+
+def slug(text):
+    """GitHub/MkDocs-Anker: klein, ohne Satzzeichen, Leerzeichen -> '-'."""
+    s = re.sub(r"[^\w\- ]", "", text.strip().lower())
+    return s.replace(" ", "-")
+
+
+def strip_num(title):
+    return re.sub(r"^\d+(\.\d+)*\.?\s+", "", title)
+
+
+def blockquote_to_admonition(text):
+    """'> **Important:** ...' -> warning, sonstige '> ...'-Bloecke -> note."""
+    out, lines, i = [], text.split("\n"), 0
+    while i < len(lines):
+        m = re.match(r"^(\s*)> ?(.*)$", lines[i])
+        if not m:
+            out.append(lines[i]); i += 1; continue
+        ind, block = m.group(1), []
+        while i < len(lines) and re.match(r"^" + re.escape(ind) + r"> ?", lines[i]):
+            block.append(re.sub(r"^" + re.escape(ind) + r"> ?", "", lines[i])); i += 1
+        first = block[0]
+        if first.startswith("**Important:**"):
+            block[0] = first.replace("**Important:** ", "", 1)
+            out.append(ind + '!!! warning "Important"')
+        elif first.startswith("**about"):  # Kernaussage Bone-Limit
+            out.append(ind + '!!! abstract "Budget"')
+        else:
+            out.append(ind + "!!! note")
+        out += [ind + "    " + b if b else "" for b in block]
+    return "\n".join(out)
+
+
+def main():
+    text = SRC.read_text(encoding="utf-8").replace("\r\n", "\n")
+    for old, new in PATCHES:
+        assert text.count(old) == 1, f"Patch greift nicht genau einmal: {old[:60]}"
+        text = text.replace(old, new)
+
+    # In Kapitel zerlegen
+    parts = re.split(r"^## (\d+)\. (.+)$", text, flags=re.M)
+    chapters = {parts[i]: (parts[i + 1], parts[i + 2]) for i in range(1, len(parts), 3)}
+
+    # Anker-Tabelle: alter Anker -> neue Seite#Anker
+    links = {}
+    for num, (title, body) in chapters.items():
+        page = PAGES[num][0]
+        links[slug(f"{num}. {title}")] = page
+        for sub in re.findall(r"^### (.+)$", body, flags=re.M):
+            links[slug(sub)] = f"{page}#{slug(strip_num(sub))}"
+
+    def fix_links(body):
+        def rep(m):
+            target = links.get(m.group(2))
+            assert target, f"Unbekannter Anker: {m.group(2)}"
+            label = m.group(1)
+            if re.fullmatch(r"\d+(\.\d+)?", label):  # [5.2] -> Titel des Ziels
+                label = next(strip_num(s) for s in [*(f"{n}. {t}" for n, (t, _) in chapters.items()),
+                             *(h for _, b in chapters.values() for h in re.findall(r"^### (.+)$", b, flags=re.M))]
+                             if s.startswith(label + " ") or s.startswith(label + ". "))
+            return f"[{label}]({target})"
+        return re.sub(r"\[([^\]]+)\]\(#([^)]+)\)", rep, body)
+
+    OUT.mkdir(exist_ok=True)
+    for num, (title, body) in chapters.items():
+        fname, ptitle = PAGES[num]
+        body = body.strip().removesuffix("---").strip()
+        # Unterkapitel: Nummer weg, mit Anhaengen an 5.2
+        segs = re.split(r"^### (.+)$", body, flags=re.M)
+        new = segs[0].strip() + "\n"
+        if f"{num}. {title}" in APPEND:
+            new += "\n" + APPEND[f"{num}. {title}"]
+        for j in range(1, len(segs), 2):
+            sub, sbody = segs[j], segs[j + 1].strip()
+            new += f"\n## {strip_num(sub)}\n\n{sbody}\n"
+            if sub in APPEND:
+                new += "\n" + APPEND[sub]
+        if num == "14":
+            new = new.replace("Copyright Greenleaf Vision. All Rights Reserved.", "").rstrip() + "\n"
+        # Listen-Fortsetzungen: GitHub reicht 2 Leerzeichen, MkDocs braucht 4
+        new = re.sub(r"^  (?=\S)", "    ", new, flags=re.M)
+        new = fix_links(blockquote_to_admonition(new))
+        (OUT / fname).write_text(f"# {ptitle}\n\n{new}", encoding="utf-8")
+        print("geschrieben:", fname)
+
+
+if __name__ == "__main__":
+    main()

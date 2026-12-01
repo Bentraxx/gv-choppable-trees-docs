@@ -1,0 +1,81 @@
+# Adding tree felling to your own level
+
+You need three things in a level: a **character that can chop**, the **chop tree manager**, and **choppable trees
+placed with PCG**.
+
+## Character and game mode
+
+The quickest way is the demo setup:
+
+- **World Settings > GameMode Override** = `GM_ChopDemo` (uses `BP_ChopCharacter`).
+
+To use **your own character** instead, add the two components of `BP_ChopCharacter` to it and copy its input setup:
+
+| Component | Purpose |
+|---|---|
+| `AC_ChopTool` | Hold-to-chop sequence, hit trace, notch and felling requests to the server, chips and hit sound |
+| `AC_ChopGatherer` | Log pickup and wood counter (HUD `WBP_ChopHUD`) |
+
+Input assets are in `GVChoppableTrees Content/Input` (`IMC_Chop` with `IA_Chop` and `IA_ChopInteract`).
+`IA_Chop` *Started* calls `ChopTool > StartHold`, *Completed* and *Canceled* call `StopHold`; `IA_ChopInteract`
+*Started* calls the gatherer's pickup. Look at the Event Graph of `BP_ChopCharacter` for the exact wiring
+(including the axe mesh on `hand_r` and the montage `AM_ChopSequence`).
+
+## Chop tree manager
+
+Place **one** `BP_ChopTreeManager` in the level (`GVChoppableTrees Content/Blueprints`). It finds all Chop Tree Sets
+of the project automatically, handles hits, notches, felling, stumps, logs and regrowth, and replicates them.
+Its settings are described in [Chop tree manager](settings.md#chop-tree-manager).
+
+The manager is **not** added automatically - without it nothing happens when the axe hits a tree. Its position in
+the level does not matter.
+
+## Placing choppable trees with PCG
+
+The system works with trees placed by a PCG graph: each tree is an instance of its skeletal mesh **plus** an
+invisible trunk collider instance (`SMC_<tree>_Trunk`). The axe hits the collider; the manager looks up which tree
+it belongs to.
+
+- **Greenleaf Vision packs:** every pack has two ready-made graphs in `<Pack>/PCG/`:
+
+    | Graph | Places |
+    |---|---|
+    | `Wind_Example_PCG_TrunkCollision` | **All** trees of the pack with trunk collision (choppable ones can be chopped, the others are only solid). |
+    | `Wind_Example_PCG_TrunkCollision_Choppable` | **Only the choppable** trees of the pack (graph instance of the graph above). |
+
+    Put one of them on a PCG Volume. Parameters:
+
+    | Parameter | Meaning |
+    |---|---|
+    | `Trees` | The tree skeletal meshes (soft references - the graph does not load all trees when you open it). |
+    | `Colliders` | The matching `SMC_<tree>_Trunk` meshes, **in the same order** as `Trees`. |
+    | `Density` | Points per square meter of the surface sampler. |
+    | `Density_Min` / `Density_Max` | Range of the density filter (0 - 1). |
+    | `PointBounds` | Size of the points (spacing between trees). |
+
+    !!! note
+        The pack's plain `Wind_Example_PCG` graph places the trees **without** trunk collision - those trees cannot be
+        chopped.
+- **Your own trees:** use a copy of the demo graph `GVChoppableTrees Content/PCG/PCG_ChopDemo_Scale70` on a PCG Volume
+    and set its parameters **Trees** (the choppable skeletal meshes) and **Colliders** (their `SMC_..._Trunk` meshes, in
+    the same order). The demo graph scales the trees to about 70 %; change the scale in your copy if you want.
+- **Own graphs:** spawn the tree skeletal mesh and its trunk collider static mesh at the same transform.
+
+Only trees that are in a **Chop Tree Set** can be chopped. For trees made choppable with the tool this is done
+automatically (see [Making your own trees choppable (editor tool)](editor-tool.md)); for Greenleaf Vision packs run
+**Register Pack Data** once.
+
+!!! warning "Important"
+    if *Make Choppable* **rebuilds** a tree (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)), place the rebuilt
+    tree (`..._Chop`) - not the original.
+
+## Before the first test: cache the meshes
+
+When a tree falls, the plugin swaps the skeletal mesh instance for the tree's **static mesh** and places a **stump**.
+If these meshes have never been built on your PC (no entry in the Derived Data Cache yet), the editor builds them at
+that moment - for large Nanite trees this can **freeze the editor for 10 - 20 seconds at the first fall** of each tree
+type. This happens only in the editor and only once per mesh; a packaged game contains the built meshes.
+
+To avoid it, let the editor build the meshes before you test: open (or place once) the static meshes of your
+choppable trees and their stumps (`SM_ChopStump...`) so they are cached. Skeletal meshes are cached when the PCG
+graph spawns them.

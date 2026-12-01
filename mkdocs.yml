@@ -1,0 +1,83 @@
+site_name: GV Choppable Trees
+site_description: Documentation of GV Choppable Trees - tree felling for PCG-placed trees in Unreal Engine.
+site_author: Greenleaf Vision
+copyright: >
+  Copyright &copy; Greenleaf Vision. All Rights Reserved. &middot;
+  <a href="https://www.greenleaf-vision.com/imprint-1/">Imprint</a> &middot;
+  <a href="https://www.greenleaf-vision.com/j/privacy">Privacy Policy</a>
+
+theme:
+  name: material
+  language: en
+  logo: assets/logo_96.png
+  favicon: assets/favicon.png
+  font: false            # keine Google-Fonts (Datenschutz), Systemschrift
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: green
+      accent: light green
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.footer
+    - navigation.top
+    - navigation.instant
+    - toc.follow
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra:
+  generator: false
+  social:
+    - icon: material/web
+      link: https://www.greenleaf-vision.com/
+      name: Greenleaf Vision
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - tables
+  - admonition
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: "#"
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Getting Started:
+      - Start Here: index.md
+      - Overview: overview.md
+      - Requirements and installation: requirements.md
+      - Demo map: demo-map.md
+  - Setup:
+      - Your own level: own-level.md
+      - Making trees choppable: editor-tool.md
+      - Tool reports: reports.md
+  - Reference:
+      - Chop Tree Sets: chop-tree-sets.md
+      - Settings: settings.md
+      - Packaging: packaging.md
+      - Multiplayer: multiplayer.md
+      - Where things are: where-things-are.md
+  - Help:
+      - Limitations and performance: limitations.md
+      - Troubleshooting: troubleshooting.md
+      - Credits: credits.md
