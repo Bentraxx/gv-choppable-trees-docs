@@ -20,10 +20,13 @@
 The **Procedural Vegetation Editor plugin is always required** - the plugin's master materials and the demo are
 built on it, even if you never use PVE graphs yourself.
 
-**Greenleaf Vision tree packs** additionally need (these are requirements of the packs, not of the plugin):
+**Nanite Foliage is always required:** In your project settings, enable "Nanite Foliage (Experimental)"
+(`r.Nanite.Foliage`, with Nanite assemblies and voxelization on). The demo tree and all Greenleaf Vision tree packs
+are built with Nanite foliage assemblies. Without this setting UE shows the message *"... Nanite Assemblies are
+currently disabled. It may not appear as expected. Enable Nanite Foliage in Project Settings ..."* - click
+**Open Project Settings** there, or search for *Nanite Foliage* in the project settings.
 
-- **Nanite Foliage** enabled (`r.Nanite.Foliage`), with Nanite assemblies and voxelization on.
-- No ray-traced shadows: Nanite foliage assemblies do not support them.
+Also note: **no ray-traced shadows** - Nanite foliage assemblies do not support them.
 
 **Installation**
 
@@ -32,3 +35,4 @@ built on it, even if you never use PVE graphs yourself.
 2. Open your project, go to **Edit > Plugins**, search for *GV Choppable Trees*, enable it and restart the editor.
 3. In the Content Browser open the settings (gear icon) and enable **Show Plugin Content**. The plugin content is
    listed as **GVChoppableTrees Content**.
+4. In your project settings, enable **"Nanite Foliage (Experimental)"** (see above).

@@ -22,9 +22,10 @@ trees choppable with a right-click.
 
 1. Enable the plugin (**Edit > Plugins > GV Choppable Trees**) and restart the editor.
    *Procedural Vegetation Editor* and *Python Editor Script Plugin* are enabled with it.
-2. Turn on **Show Plugin Content** in the Content Browser settings.
-3. Open `GVChoppableTrees Content/Maps/GV_ChoppableTrees_Demo` and press **Play**.
-4. Walk to the tree, hold the **left mouse button** until it falls, press **E** at a log to pick it up.
+2. In your project settings, enable **"Nanite Foliage (Experimental)"** - always required.
+3. Turn on **Show Plugin Content** in the Content Browser settings.
+4. Open `GVChoppableTrees Content/Maps/GV_ChoppableTrees_Demo` and press **Play**.
+5. Walk to the tree, hold the **left mouse button** until it falls, press **E** at a log to pick it up.
 
 ## What to read next
 
