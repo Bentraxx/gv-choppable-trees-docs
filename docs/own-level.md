@@ -75,6 +75,8 @@ When a tree falls, the plugin swaps the skeletal mesh instance for the tree's **
 If these meshes have never been built on your PC (no entry in the Derived Data Cache yet), the editor builds them at
 that moment - for large Nanite trees this can **freeze the editor for 10 - 20 seconds at the first fall** of each tree
 type. This happens only in the editor and only once per mesh; a packaged game contains the built meshes.
+The tree can also appear **grey for a moment** at its first fall while its material shaders compile - this too
+happens only in the editor and only once; a packaged game contains the compiled shaders.
 
 To avoid it, let the editor build the meshes before you test: open (or place once) the static meshes of your
 choppable trees and their stumps (`SM_ChopStump...`) so they are cached. Skeletal meshes are cached when the PCG
