@@ -1192,6 +1192,11 @@ placed with PCG</strong>.</p>
 <ul>
 <li><strong>World Settings &gt; GameMode Override</strong> = <code>GM_ChopDemo</code> (uses <code>BP_ChopCharacter</code>).</li>
 </ul>
+<figure>
+  <img alt="World Settings: GameMode Override = GM_ChopDemo." loading="lazy" src="../assets/images/gamemode-override.png" />
+<br />
+<figcaption>World Settings: GameMode Override = <code>GM_ChopDemo</code>.</figcaption>
+</figure>
 <p>To use <strong>your own character</strong> instead, add the two components of <code>BP_ChopCharacter</code> to it and copy its input setup:</p>
 <table>
 <thead>
@@ -1215,16 +1220,31 @@ placed with PCG</strong>.</p>
 <code>IA_Chop</code> <em>Started</em> calls <code>ChopTool &gt; StartHold</code>, <em>Completed</em> and <em>Canceled</em> call <code>StopHold</code>; <code>IA_ChopInteract</code>
 <em>Started</em> calls the gatherer's pickup. Look at the Event Graph of <code>BP_ChopCharacter</code> for the exact wiring
 (including the axe mesh on <code>hand_r</code> and the montage <code>AM_ChopSequence</code>).</p>
+<figure>
+  <img alt="The two components ChopGatherer and ChopTool of BP_ChopCharacter." loading="lazy" src="../assets/images/character-components.png" />
+<br />
+<figcaption>The two components <code>ChopGatherer</code> and <code>ChopTool</code> of <code>BP_ChopCharacter</code>.</figcaption>
+</figure>
 <h2 id="chop-tree-manager">Chop tree manager<a class="headerlink" href="#chop-tree-manager" title="Permanent link">#</a></h2>
 <p>Place <strong>one</strong> <code>BP_ChopTreeManager</code> in the level (<code>GVChoppableTrees Content/Blueprints</code>). It finds all Chop Tree Sets
 of the project automatically, handles hits, notches, felling, stumps, logs and regrowth, and replicates them.
 Its settings are described in <a href="../settings/#chop-tree-manager">Chop tree manager</a>.</p>
 <p>The manager is <strong>not</strong> added automatically - without it nothing happens when the axe hits a tree. Its position in
 the level does not matter.</p>
+<figure>
+  <img alt="BP_ChopTreeManager in the demo map and its settings." loading="lazy" src="../assets/images/manager-in-level.png" />
+<br />
+<figcaption><code>BP_ChopTreeManager</code> in the demo map and its settings.</figcaption>
+</figure>
 <h2 id="placing-choppable-trees-with-pcg">Placing choppable trees with PCG<a class="headerlink" href="#placing-choppable-trees-with-pcg" title="Permanent link">#</a></h2>
 <p>The system works with trees placed by a PCG graph: each tree is an instance of its skeletal mesh <strong>plus</strong> an
 invisible trunk collider instance (<code>SMC_&lt;tree&gt;_Trunk</code>). The axe hits the collider; the manager looks up which tree
 it belongs to.</p>
+<figure>
+  <img alt="The invisible trunk collider (SMC_..._Trunk), shown with the Player Collision view mode." loading="lazy" src="../assets/images/trunk-collider.jpg" />
+<br />
+<figcaption>The invisible trunk collider (<code>SMC_..._Trunk</code>), shown with the Player Collision view mode.</figcaption>
+</figure>
 <ul>
 <li>
 <p><strong>Greenleaf Vision packs:</strong> every pack has two ready-made graphs in <code>&lt;Pack&gt;/PCG/</code>:</p>
@@ -1290,6 +1310,16 @@ the same order). The demo graph scales the trees to about 70 %; change the scale
 </ul>
 </li>
 </ul>
+<figure>
+  <img alt="The PCG graphs of a Greenleaf Vision pack: ..._TrunkCollision and ..._TrunkCollision_Choppable." loading="lazy" src="../assets/images/pcg-graphs.png" />
+<br />
+<figcaption>The PCG graphs of a Greenleaf Vision pack: <code>..._TrunkCollision</code> and <code>..._TrunkCollision_Choppable</code>.</figcaption>
+</figure>
+<figure>
+  <img alt="Wind_Example_PCG_TrunkCollision: each tree is spawned together with its trunk collider; graph parameters Trees and Colliders." loading="lazy" src="../assets/images/pcg-graph.png" />
+<br />
+<figcaption><code>Wind_Example_PCG_TrunkCollision</code>: each tree is spawned together with its trunk collider; graph parameters <code>Trees</code> and <code>Colliders</code>.</figcaption>
+</figure>
 <p>Only trees that are in a <strong>Chop Tree Set</strong> can be chopped. For trees made choppable with the tool this is done
 automatically (see <a href="../editor-tool/">Making your own trees choppable (editor tool)</a>); for Greenleaf Vision packs run
 <strong>Register Pack Data</strong> once.</p>
@@ -1308,6 +1338,11 @@ happens only in the editor and only once; a packaged game contains the compiled 
 <p>To avoid it, let the editor build the meshes before you test: open (or place once) the static meshes of your
 choppable trees and their stumps (<code>SM_ChopStump...</code>) so they are cached. Skeletal meshes are cached when the PCG
 graph spawns them.</p>
+<figure>
+  <img alt="Stumps of a pack (SM_ChopStump...) - open them once so they are cached." loading="lazy" src="../assets/images/stumps.png" />
+<br />
+<figcaption>Stumps of a pack (<code>SM_ChopStump...</code>) - open them once so they are cached.</figcaption>
+</figure>
 
 
 
