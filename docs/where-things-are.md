@@ -12,6 +12,11 @@
 | `Maps` | `GV_ChoppableTrees_Demo` |
 | `Python` | The editor tool |
 
+<figure markdown="span">
+  ![The plugin's Blueprints.](assets/images/plugin-blueprints.png){ loading=lazy }
+  <figcaption>The plugin's Blueprints.</figcaption>
+</figure>
+
 **Your project** (created by the tool):
 
 | Path | Content |
@@ -24,3 +29,8 @@
 | `Saved/GVChoppableTrees/Reports/` | Tool reports |
 
 `<Source>` is the pack or library the tree comes from (for example `Megaplant` for the Megaplant library).
+
+<figure markdown="span">
+  ![GVChoppableTrees/ProjectData in your project, one folder per source.](assets/images/projectdata.png){ loading=lazy }
+  <figcaption><code>GVChoppableTrees/ProjectData</code> in your project, one folder per source.</figcaption>
+</figure>

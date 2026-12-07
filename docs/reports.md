@@ -19,6 +19,11 @@ NOT CHOPPABLE:
 
 **Make Choppable (Skip Rebuilt Trees)** lists the trees it did not convert under *SKIPPED - would be rebuilt*.
 
+<figure markdown="span">
+  ![A Make Choppable report with rebuilt trees, refused trees and warnings.](assets/images/report-make-choppable.png){ loading=lazy }
+  <figcaption>A Make Choppable report with rebuilt trees, refused trees and warnings.</figcaption>
+</figure>
+
 **Check** uses the same words and adds:
 
 - *PACK DATA AVAILABLE* - the tree comes with ready-made chop data: use **Register Pack Data**.
@@ -42,8 +47,18 @@ NOT CHOPPABLE:
     by the pack author. Selecting a whole pack folder is fine; such trees are simply listed here.
 - *NOT CHOPPABLE* - the pack author excluded the tree (the reason is shown).
 
+<figure markdown="span">
+  ![A Register Pack Data report.](assets/images/report-register.png){ loading=lazy }
+  <figcaption>A Register Pack Data report.</figcaption>
+</figure>
+
 Register Pack Data loads only the skeletal meshes of the choppable trees (to read their bark material); excluded
 and not prepared trees are not loaded.
 
 Warnings - things you should look at, for example "edge rings differ ... check the notch visually" - are listed at
 the end. Notes about things the tool handled automatically are written to the report file only.
+
+<figure markdown="span">
+  ![Why the warning about low branches matters: branches that reach into the chop zone are cut with the notch (the tree is still choppable).](assets/images/low-branches.jpg){ loading=lazy }
+  <figcaption>Why the warning about low branches matters: branches that reach into the chop zone are cut with the notch (the tree is still choppable).</figcaption>
+</figure>

@@ -15,9 +15,19 @@ Select the `BP_ChopTreeManager` in your level:
 | `AutoFindChopTreeSets` | on | Finds all Chop Tree Sets of the project. |
 | `ChopTreeSets` | empty | Sets that are always loaded first (optional). |
 
+<figure markdown="span">
+  ![Settings of BP_ChopTreeManager.](assets/images/settings-manager.png){ loading=lazy }
+  <figcaption>Settings of <code>BP_ChopTreeManager</code>.</figcaption>
+</figure>
+
 ## Chop tool (character)
 
 `AC_ChopTool` on the character holds the chop animation (`AM_ChopSequence`), the chips effect and the hit sound.
+
+<figure markdown="span">
+  ![ChopTool selected in BP_ChopCharacter: damage, trace and the chop sequence.](assets/images/settings-chop-tool.png){ loading=lazy }
+  <figcaption><code>ChopTool</code> selected in <code>BP_ChopCharacter</code>: damage, trace and the chop sequence.</figcaption>
+</figure>
 
 ## Tool limits
 
@@ -58,3 +68,8 @@ graph values before the export.
 | `MaxDivisions` | Mesh Builder Max Divisions in the chop graph copy (vertices around the trunk), 0 = unchanged. |
 | `AssemblyStart` | Raises the *Relative Start* of whole-plant foliage distributors (keeps the chop zone free), 0 = unchanged. |
 | `SkeletonResolution` | Mesh Builder Skeleton Resolution (spacing of the trunk rings), 0 = unchanged. |
+
+<figure markdown="span">
+  ![The plugin's tree profile table DT_ChopTreeProfiles.](assets/images/tree-profiles.png){ loading=lazy }
+  <figcaption>The plugin's tree profile table <code>DT_ChopTreeProfiles</code>.</figcaption>
+</figure>

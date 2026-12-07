@@ -59,6 +59,94 @@ APPEND = {
 }
 
 
+# Bilder (nur Website, die Plugin-Doku bleibt ohne Bilder): Seite -> [(Text einer Zeile, Bild, Unterschrift)].
+# Das Bild kommt nach der (genau einen) Zeile, die den Text enthaelt. Bilder: tools/make_doc_images.py.
+FIGURES = {
+    "requirements.md": [
+        ("**Open Project Settings** there, or search for *Nanite Foliage*", "nanite-foliage.png",
+         "Project Settings > Engine - Rendering > Nanite: <em>Nanite Foliage (Experimental)</em> must be on."),
+        ("go to **Edit > Plugins**, search for *GV Choppable Trees*", "plugins-window.png",
+         "GV Choppable Trees in the Plugins window (Edit > Plugins)."),
+        ("enable **Show Plugin Content**", "show-plugin-content.png",
+         "Content Browser settings (gear icon): <em>Plugin Content</em> must be ticked."),
+    ],
+    "demo-map.md": [
+        ("tree grows back after 15 seconds in the demo map.", "demo-map-hud.jpg",
+         "The demo map: the hint <em>Hold LMB to chop</em> and the wood counter."),
+    ],
+    "own-level.md": [
+        ("**World Settings > GameMode Override**", "gamemode-override.png",
+         "World Settings: GameMode Override = <code>GM_ChopDemo</code>."),
+        ("(including the axe mesh on `hand_r`", "character-components.png",
+         "The two components <code>ChopGatherer</code> and <code>ChopTool</code> of <code>BP_ChopCharacter</code>."),
+        ("the level does not matter.", "manager-in-level.png",
+         "<code>BP_ChopTreeManager</code> in the demo map and its settings."),
+        ("it belongs to.", "trunk-collider.jpg",
+         "The invisible trunk collider (<code>SMC_..._Trunk</code>), shown with the Player Collision view mode."),
+        ("- **Own graphs:** spawn", "pcg-graphs.png",
+         "The PCG graphs of a Greenleaf Vision pack: <code>..._TrunkCollision</code> and <code>..._TrunkCollision_Choppable</code>."),
+        ("- **Own graphs:** spawn", "pcg-graph.png",
+         "<code>Wind_Example_PCG_TrunkCollision</code>: each tree is spawned together with its trunk collider; "
+         "graph parameters <code>Trees</code> and <code>Colliders</code>."),
+        ("graph spawns them.", "stumps.png",
+         "Stumps of a pack (<code>SM_ChopStump...</code>) - open them once so they are cached."),
+    ],
+    "editor-tool.md": [
+        ("Right-click **skeletal mesh trees** or **folders**", "menu.png",
+         "The <em>GV Choppable Trees</em> menu in the Content Browser."),
+        ("in `Saved/GVChoppableTrees/Reports/` of your project.", "progress.png",
+         "Progress while a job runs."),
+        ("- No branches or assemblies hanging down into the chop zone", "report-check.png",
+         "<em>Check</em> tells you for every tree whether and how it can be made choppable."),
+        ("trees for you.", "rebuilt-trees.png",
+         "Rebuilt trees (<code>..._Chop</code>) with their PVE graph copy in <code>ProjectData/&lt;Source&gt;/Chop/</code>."),
+    ],
+    "reports.md": [
+        ("**Make Choppable (Skip Rebuilt Trees)** lists", "report-make-choppable.png",
+         "A Make Choppable report with rebuilt trees, refused trees and warnings."),
+        ("- *NOT CHOPPABLE* - the pack author excluded the tree", "report-register.png",
+         "A Register Pack Data report."),
+        ("Notes about things the tool handled automatically", "low-branches.jpg",
+         "Why the warning about low branches matters: branches that reach into the chop zone are cut with the notch "
+         "(the tree is still choppable)."),
+    ],
+    "chop-tree-sets.md": [
+        ("The tool creates and fills the sets", "chop-tree-set.png",
+         "A Chop Tree Set: per tree the skeletal mesh, fall mesh, stumps and notch data."),
+    ],
+    "settings.md": [
+        ("| `ChopTreeSets` | empty |", "settings-manager.png", "Settings of <code>BP_ChopTreeManager</code>."),
+        ("`AC_ChopTool` on the character holds", "settings-chop-tool.png",
+         "<code>ChopTool</code> selected in <code>BP_ChopCharacter</code>: damage, trace and the chop sequence."),
+        ("| `SkeletonResolution` |", "tree-profiles.png", "The plugin's tree profile table <code>DT_ChopTreeProfiles</code>."),
+    ],
+    "where-things-are.md": [
+        ("| `Python` | The editor tool |", "plugin-blueprints.png", "The plugin's Blueprints."),
+        ("`<Source>` is the pack or library", "projectdata.png",
+         "<code>GVChoppableTrees/ProjectData</code> in your project, one folder per source."),
+    ],
+}
+
+
+def figure(img, caption):
+    alt = re.sub(r"<[^>]+>", "", caption).replace("&lt;", "<").replace("&gt;", ">")
+    return (f'<figure markdown="span">\n  ![{alt}](assets/images/{img}){{ loading=lazy }}\n'
+            f"  <figcaption>{caption}</figcaption>\n</figure>\n")
+
+
+def add_figures(fname, text):
+    lines = text.split("\n")
+    for anchor, img, caption in reversed(FIGURES.get(fname, [])):
+        hits = [i for i, l in enumerate(lines) if anchor in l]
+        assert len(hits) == 1, f"{fname}: Bild-Anker nicht genau einmal: {anchor}"
+        # nach dem Absatz / der Tabelle / dem Listenpunkt einfuegen (naechste Leerzeile)
+        i = hits[0]
+        while i + 1 < len(lines) and lines[i + 1].strip() and not lines[i + 1].startswith(("- ", "#")):
+            i += 1
+        lines[i + 1:i + 1] = [""] + figure(img, caption).rstrip("\n").split("\n")
+    return "\n".join(lines)
+
+
 def slug(text):
     """GitHub/MkDocs-Anker: klein, ohne Satzzeichen, Leerzeichen -> '-'."""
     s = re.sub(r"[^\w\- ]", "", text.strip().lower())
@@ -139,7 +227,7 @@ def main():
             new = new.replace("Copyright Greenleaf Vision. All Rights Reserved.", "").rstrip() + "\n"
         # Listen-Fortsetzungen: GitHub reicht 2 Leerzeichen, MkDocs braucht 4
         new = re.sub(r"^  (?=\S)", "    ", new, flags=re.M)
-        new = fix_links(blockquote_to_admonition(new))
+        new = add_figures(fname, fix_links(blockquote_to_admonition(new)))
         (OUT / fname).write_text(f"# {ptitle}\n\n{new}", encoding="utf-8")
         print("geschrieben:", fname)
 

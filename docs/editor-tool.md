@@ -2,6 +2,11 @@
 
 Right-click **skeletal mesh trees** or **folders** in the Content Browser and open **GV Choppable Trees**:
 
+<figure markdown="span">
+  ![The GV Choppable Trees menu in the Content Browser.](assets/images/menu.png){ loading=lazy }
+  <figcaption>The <em>GV Choppable Trees</em> menu in the Content Browser.</figcaption>
+</figure>
+
 | Command | What it does | Changes assets? |
 |---|---|---|
 | **Check** | Tells you for every tree whether it can be made choppable, and how. | No |
@@ -18,6 +23,11 @@ Jobs run in the background: the editor stays usable, progress is shown in the Ou
 trees) can take a few minutes per tree. At the end a report window opens; the report is also saved as a text file
 in `Saved/GVChoppableTrees/Reports/` of your project.
 
+<figure markdown="span">
+  ![Progress while a job runs.](assets/images/progress.png){ loading=lazy }
+  <figcaption>Progress while a job runs.</figcaption>
+</figure>
+
 **Your original assets are never changed.** Everything the tool creates goes to
 `/Game/GVChoppableTrees/ProjectData/<Source>/` in your project (see [Where things are](where-things-are.md)).
 
@@ -31,6 +41,11 @@ The tool checks the shipped mesh first (cheap tests), before anything is exporte
 - An **upright trunk foot**. If the foot leans or is curved and the tree comes with its **PVE graph**, *Make
     Choppable* straightens the foot in a copy of the graph and **rebuilds** the tree (the crown stays unchanged).
 - No branches or assemblies hanging down into the chop zone (warning below 2.5 m).
+
+<figure markdown="span">
+  ![Check tells you for every tree whether and how it can be made choppable.](assets/images/report-check.png){ loading=lazy }
+  <figcaption><em>Check</em> tells you for every tree whether and how it can be made choppable.</figcaption>
+</figure>
 
 Some trees need special graph settings; these are stored in the **tree profile table** (see [Tree profiles](settings.md#tree-profiles)).
 The plugin ships profiles for the Megaplant library trees.
@@ -52,6 +67,11 @@ Rebuilding takes several minutes per tree. The rebuilt tree is saved in
 `/Game/GVChoppableTrees/ProjectData/<Source>/Chop/<Species>/`. **Place it instead of the original** in your levels
 and PCG graphs - only the rebuilt tree is choppable. After *Make Choppable* the Content Browser selects the rebuilt
 trees for you.
+
+<figure markdown="span">
+  ![Rebuilt trees (..._Chop) with their PVE graph copy in ProjectData/<Source>/Chop/.](assets/images/rebuilt-trees.png){ loading=lazy }
+  <figcaption>Rebuilt trees (<code>..._Chop</code>) with their PVE graph copy in <code>ProjectData/&lt;Source&gt;/Chop/</code>.</figcaption>
+</figure>
 
 To convert many trees quickly, use **Make Choppable (Skip Rebuilt Trees)**: it skips trees that would be rebuilt to
 straighten the trunk foot or with adjusted graph settings and lists them, so you can convert them later. Trees whose

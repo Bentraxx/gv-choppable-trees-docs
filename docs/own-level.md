@@ -9,6 +9,11 @@ The quickest way is the demo setup:
 
 - **World Settings > GameMode Override** = `GM_ChopDemo` (uses `BP_ChopCharacter`).
 
+<figure markdown="span">
+  ![World Settings: GameMode Override = GM_ChopDemo.](assets/images/gamemode-override.png){ loading=lazy }
+  <figcaption>World Settings: GameMode Override = <code>GM_ChopDemo</code>.</figcaption>
+</figure>
+
 To use **your own character** instead, add the two components of `BP_ChopCharacter` to it and copy its input setup:
 
 | Component | Purpose |
@@ -21,6 +26,11 @@ Input assets are in `GVChoppableTrees Content/Input` (`IMC_Chop` with `IA_Chop` 
 *Started* calls the gatherer's pickup. Look at the Event Graph of `BP_ChopCharacter` for the exact wiring
 (including the axe mesh on `hand_r` and the montage `AM_ChopSequence`).
 
+<figure markdown="span">
+  ![The two components ChopGatherer and ChopTool of BP_ChopCharacter.](assets/images/character-components.png){ loading=lazy }
+  <figcaption>The two components <code>ChopGatherer</code> and <code>ChopTool</code> of <code>BP_ChopCharacter</code>.</figcaption>
+</figure>
+
 ## Chop tree manager
 
 Place **one** `BP_ChopTreeManager` in the level (`GVChoppableTrees Content/Blueprints`). It finds all Chop Tree Sets
@@ -30,11 +40,21 @@ Its settings are described in [Chop tree manager](settings.md#chop-tree-manager)
 The manager is **not** added automatically - without it nothing happens when the axe hits a tree. Its position in
 the level does not matter.
 
+<figure markdown="span">
+  ![BP_ChopTreeManager in the demo map and its settings.](assets/images/manager-in-level.png){ loading=lazy }
+  <figcaption><code>BP_ChopTreeManager</code> in the demo map and its settings.</figcaption>
+</figure>
+
 ## Placing choppable trees with PCG
 
 The system works with trees placed by a PCG graph: each tree is an instance of its skeletal mesh **plus** an
 invisible trunk collider instance (`SMC_<tree>_Trunk`). The axe hits the collider; the manager looks up which tree
 it belongs to.
+
+<figure markdown="span">
+  ![The invisible trunk collider (SMC_..._Trunk), shown with the Player Collision view mode.](assets/images/trunk-collider.jpg){ loading=lazy }
+  <figcaption>The invisible trunk collider (<code>SMC_..._Trunk</code>), shown with the Player Collision view mode.</figcaption>
+</figure>
 
 - **Greenleaf Vision packs:** every pack has two ready-made graphs in `<Pack>/PCG/`:
 
@@ -61,6 +81,16 @@ it belongs to.
     the same order). The demo graph scales the trees to about 70 %; change the scale in your copy if you want.
 - **Own graphs:** spawn the tree skeletal mesh and its trunk collider static mesh at the same transform.
 
+<figure markdown="span">
+  ![The PCG graphs of a Greenleaf Vision pack: ..._TrunkCollision and ..._TrunkCollision_Choppable.](assets/images/pcg-graphs.png){ loading=lazy }
+  <figcaption>The PCG graphs of a Greenleaf Vision pack: <code>..._TrunkCollision</code> and <code>..._TrunkCollision_Choppable</code>.</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Wind_Example_PCG_TrunkCollision: each tree is spawned together with its trunk collider; graph parameters Trees and Colliders.](assets/images/pcg-graph.png){ loading=lazy }
+  <figcaption><code>Wind_Example_PCG_TrunkCollision</code>: each tree is spawned together with its trunk collider; graph parameters <code>Trees</code> and <code>Colliders</code>.</figcaption>
+</figure>
+
 Only trees that are in a **Chop Tree Set** can be chopped. For trees made choppable with the tool this is done
 automatically (see [Making your own trees choppable (editor tool)](editor-tool.md)); for Greenleaf Vision packs run
 **Register Pack Data** once.
@@ -81,3 +111,8 @@ happens only in the editor and only once; a packaged game contains the compiled 
 To avoid it, let the editor build the meshes before you test: open (or place once) the static meshes of your
 choppable trees and their stumps (`SM_ChopStump...`) so they are cached. Skeletal meshes are cached when the PCG
 graph spawns them.
+
+<figure markdown="span">
+  ![Stumps of a pack (SM_ChopStump...) - open them once so they are cached.](assets/images/stumps.png){ loading=lazy }
+  <figcaption>Stumps of a pack (<code>SM_ChopStump...</code>) - open them once so they are cached.</figcaption>
+</figure>

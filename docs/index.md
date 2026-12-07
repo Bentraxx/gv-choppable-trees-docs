@@ -6,6 +6,8 @@ Hold the axe button, cut a notch into the trunk, and the tree falls with physics
 logs you can pick up. Everything is server-authoritative and works in multiplayer. An editor tool makes your own
 trees choppable with a right-click.
 
+![GV Choppable Trees - chopping a notch into a pine trunk](assets/images/hero.jpg)
+
 ## Features
 
 - Notch that grows around the trunk where you hit it (real geometry, 12 segments, 12 stages)

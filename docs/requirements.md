@@ -26,6 +26,11 @@ are built with Nanite foliage assemblies. Without this setting UE shows the mess
 currently disabled. It may not appear as expected. Enable Nanite Foliage in Project Settings ..."* - click
 **Open Project Settings** there, or search for *Nanite Foliage* in the project settings.
 
+<figure markdown="span">
+  ![Project Settings > Engine - Rendering > Nanite: Nanite Foliage (Experimental) must be on.](assets/images/nanite-foliage.png){ loading=lazy }
+  <figcaption>Project Settings > Engine - Rendering > Nanite: <em>Nanite Foliage (Experimental)</em> must be on.</figcaption>
+</figure>
+
 Also note: **no ray-traced shadows** - Nanite foliage assemblies do not support them.
 
 **Installation**
@@ -36,3 +41,13 @@ Also note: **no ray-traced shadows** - Nanite foliage assemblies do not support 
 3. In the Content Browser open the settings (gear icon) and enable **Show Plugin Content**. The plugin content is
    listed as **GVChoppableTrees Content**.
 4. In your project settings, enable **"Nanite Foliage (Experimental)"** (see above).
+
+<figure markdown="span">
+  ![GV Choppable Trees in the Plugins window (Edit > Plugins).](assets/images/plugins-window.png){ loading=lazy }
+  <figcaption>GV Choppable Trees in the Plugins window (Edit > Plugins).</figcaption>
+</figure>
+
+<figure markdown="span">
+  ![Content Browser settings (gear icon): Plugin Content must be ticked.](assets/images/show-plugin-content.png){ loading=lazy }
+  <figcaption>Content Browser settings (gear icon): <em>Plugin Content</em> must be ticked.</figcaption>
+</figure>

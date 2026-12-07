@@ -4,6 +4,11 @@ A **Chop Tree Set** (`PDA_ChopTreeSet`) holds the chop data of one tree source (
 meshes, their fall meshes, stumps, notch data, and the material mapping (bark material -> chop material -> notch ring
 material). The tool creates and fills the sets; you normally do not edit them by hand.
 
+<figure markdown="span">
+  ![A Chop Tree Set: per tree the skeletal mesh, fall mesh, stumps and notch data.](assets/images/chop-tree-set.png){ loading=lazy }
+  <figcaption>A Chop Tree Set: per tree the skeletal mesh, fall mesh, stumps and notch data.</figcaption>
+</figure>
+
 | Setting | Default | Meaning |
 |---|---|---|
 | `SetName` | - | Display name. |
