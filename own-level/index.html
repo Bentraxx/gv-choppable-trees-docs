@@ -541,6 +541,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chopping-trees-from-your-own-blueprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chopping trees from your own Blueprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#placing-choppable-trees-with-pcg" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1146,6 +1157,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chopping-trees-from-your-own-blueprints" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chopping trees from your own Blueprints
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#placing-choppable-trees-with-pcg" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1236,6 +1258,41 @@ the level does not matter.</p>
 <br />
 <figcaption><code>BP_ChopTreeManager</code> in the demo map and its settings.</figcaption>
 </figure>
+<h2 id="chopping-trees-from-your-own-blueprints">Chopping trees from your own Blueprints<a class="headerlink" href="#chopping-trees-from-your-own-blueprints" title="Permanent link">#</a></h2>
+<p>The axe is only one way to fell a tree. Any source - an explosion, a rocket, a vehicle or your own game logic - can
+damage a tree with <strong>one call</strong> on the manager:</p>
+<p><code>BP_ChopTreeManager</code> &gt; <strong>ChopTree</strong> (<code>HitComponent</code>, <code>HitItem</code>, <code>Damage</code>, <code>HitOrigin</code>)</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HitComponent</code></td>
+<td>The trunk collider component that was hit (from a hit result, or one of the manager's <code>ColliderComps</code>).</td>
+</tr>
+<tr>
+<td><code>HitItem</code></td>
+<td>Instance index of the trunk collider (hit result <em>Hit Item</em>).</td>
+</tr>
+<tr>
+<td><code>Damage</code></td>
+<td>Damage of this hit. One axe hit does 25, a tree falls at <code>MaxHealth</code> (375). A value of <code>MaxHealth</code> or more fells the tree at once.</td>
+</tr>
+<tr>
+<td><code>HitOrigin</code></td>
+<td>World location of the source. The notch opens on this side and the tree falls away from it.</td>
+</tr>
+</tbody>
+</table>
+<p>Call it <strong>on the server</strong> (for example behind <em>Has Authority</em>). Notch, falling tree, stump and logs are replicated
+to all clients as with the axe.</p>
+<p><strong>Example - an explosion fells all trees in a radius:</strong> get the manager (<em>Get Actor Of Class</em> <code>BP_ChopTreeManager</code>),
+loop over its <code>ColliderComps</code>, and for every instance whose location is within the radius call
+<code>ChopTree(Component, InstanceIndex, 100000, ExplosionLocation)</code>.</p>
 <h2 id="placing-choppable-trees-with-pcg">Placing choppable trees with PCG<a class="headerlink" href="#placing-choppable-trees-with-pcg" title="Permanent link">#</a></h2>
 <p>The system works with trees placed by a PCG graph: each tree is an instance of its skeletal mesh <strong>plus</strong> an
 invisible trunk collider instance (<code>SMC_&lt;tree&gt;_Trunk</code>). The axe hits the collider; the manager looks up which tree
