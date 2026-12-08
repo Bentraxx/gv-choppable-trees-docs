@@ -34,7 +34,8 @@ NOTE_58 = '!!! info "Unreal Engine 5.8"\n'
 # (alter Text, neuer Text) - jede Ersetzung muss genau einmal greifen
 PATCHES = [
     ("**Engine:** Unreal Engine 5.9, Windows (Win64).",
-     "**Engine:** Unreal Engine 5.8 or 5.9, Windows (Win64). Fab delivers the matching plugin version for your engine."),
+     "**Engine:** Unreal Engine 5.8, Windows (Win64). The Unreal Engine 5.9 version is coming soon - Fab then delivers "
+     "the matching plugin version for your engine."),
     ("The tool also uses PVE graphs to straighten or rebuild PVE trees. |",
      "The tool also uses PVE graphs to straighten or rebuild PVE trees (Unreal Engine 5.9 only). |"),
     ("marked *Experimental* in UE 5.9.", "marked *Experimental* in UE 5.8 and 5.9."),
@@ -44,6 +45,61 @@ PATCHES = [
      "- Straightening and rebuilding need the tree's **PVE graph** next to the mesh and are **only available in Unreal\n"
      "  Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplant library trees are choppable than in 5.9."),
 ]
+
+# Nur Website (Plugin-Zip bleibt unveraendert, 08.12.2026): Megaplant-Liste + Blueprint-Aufruf ChopTree
+MEGAPLANTS = """
+## Choppable Megaplant trees
+
+These trees of the Quixel **Megaplant library** were tested with *Make Choppable* and felled in game:
+
+| Megaplant tree | UE 5.8 | UE 5.9 |
+|---|:---:|:---:|
+| Aleppo Pine 01_A | - | yes (rebuilt) |
+| Aleppo Pine 01_B | yes | yes |
+| Aleppo Pine 01_C | yes | yes |
+| Baltic Pine 01_A | yes | yes |
+| Baltic Pine 01_B | yes | yes |
+| Baltic Pine 01_C | - | yes (rebuilt) |
+| Black Alder 01_D | - | yes (rebuilt) |
+| Black Poplar 01_A | - | yes (rebuilt) |
+| English Oak Forest 01_A | yes | yes |
+| European Beech 01_A | yes | yes |
+| European Beech 01_B | yes | yes |
+| Japanese Cypress 01_A | yes | yes |
+| Japanese Cypress 01_B | - | yes (rebuilt) |
+| Japanese Cypress 01_C | - | yes (rebuilt) |
+| Norway Spruce 01_A | - | yes (rebuilt) |
+| Norway Spruce 01_C | - | yes (rebuilt) |
+
+**8 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
+settings, which only the 5.9 version can do (see above).
+
+The other library trees are refused - most of them are young, thin trees (trunk diameter below 23 cm) or have more
+than one trunk. Run **Check** on a tree or folder to see the reason for every tree.
+"""
+
+CHOP_CALL = """
+## Chopping trees from your own Blueprints
+
+The axe is only one way to fell a tree. Any source - an explosion, a rocket, a vehicle or your own game logic - can
+damage a tree with **one call** on the manager:
+
+`BP_ChopTreeManager` > **ChopTree** (`HitComponent`, `HitItem`, `Damage`, `HitOrigin`)
+
+| Input | Meaning |
+|---|---|
+| `HitComponent` | The trunk collider component that was hit (from a hit result, or one of the manager's `ColliderComps`). |
+| `HitItem` | Instance index of the trunk collider (hit result *Hit Item*). |
+| `Damage` | Damage of this hit. One axe hit does 25, a tree falls at `MaxHealth` (375). A value of `MaxHealth` or more fells the tree at once. |
+| `HitOrigin` | World location of the source. The notch opens on this side and the tree falls away from it. |
+
+Call it **on the server** (for example behind *Has Authority*). Notch, falling tree, stump and logs are replicated
+to all clients as with the axe.
+
+**Example - an explosion fells all trees in a radius:** get the manager (*Get Actor Of Class* `BP_ChopTreeManager`),
+loop over its `ColliderComps`, and for every instance whose location is within the radius call
+`ChopTree(Component, InstanceIndex, 100000, ExplosionLocation)`.
+"""
 
 # Zusaetzliche Bloecke am Ende eines Abschnitts (Ueberschrift -> Text)
 APPEND = {
@@ -55,7 +111,9 @@ APPEND = {
         "    Engine 5.9. In 5.8 trees are never rebuilt: trees that would need it are refused with *\"needs Unreal Engine 5.9\n"
         "    or newer (PVE graph)\"*, and *Make Choppable (Skip Rebuilt Trees)* is not shown. Trees with Nanite foliage\n"
         "    assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.\n"
-        "    Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).\n",
+        "    Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).\n"
+        + MEGAPLANTS,
+    "4.2 Chop tree manager": CHOP_CALL,
 }
 
 

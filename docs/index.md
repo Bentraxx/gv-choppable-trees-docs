@@ -1,6 +1,6 @@
 # Start Here
 
-**GV Choppable Trees** brings realistic, replicated tree felling to PCG-placed trees in Unreal Engine 5.8 and 5.9.
+**GV Choppable Trees** brings realistic, replicated tree felling to PCG-placed trees in Unreal Engine 5.8 (5.9 version coming soon).
 
 Hold the axe button, cut a notch into the trunk, and the tree falls with physics, leaves a stump and breaks into
 logs you can pick up. Everything is server-authoritative and works in multiplayer. An editor tool makes your own
@@ -16,8 +16,10 @@ trees choppable with a right-click.
 - Log pickup with a simple wood counter
 - Multiplayer: notch, felling, stumps, logs and pickup are replicated (tested with a listen server and clients)
 - Felled trees grow back after a time you set (or never)
+- Chop from any source - axe, explosion or your own logic - with [one Blueprint call](own-level.md#chopping-trees-from-your-own-blueprints)
 - Editor tool in the Content Browser context menu: **Check**, **Make Choppable** and **Register Pack Data**
   (one click for Greenleaf Vision tree packs with ready-made chop data)
+- Works with [selected Quixel Megaplant trees](editor-tool.md#choppable-megaplant-trees) and your own skeletal PVE trees
 - Packaged games contain only the trees that are used in your maps
 
 ## Quick start
@@ -52,5 +54,5 @@ trees choppable with a right-click.
 </div>
 
 !!! info "Unreal Engine 5.8 and 5.9"
-    This documentation covers both versions. Where the 5.8 version differs, it is marked with an
+    This documentation covers both versions (the 5.9 version is coming soon). Where the 5.8 version differs, it is marked with an
     **Unreal Engine 5.8** box.

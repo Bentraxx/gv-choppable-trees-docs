@@ -1,6 +1,6 @@
 # Requirements and installation
 
-**Engine:** Unreal Engine 5.8 or 5.9, Windows (Win64). Fab delivers the matching plugin version for your engine.
+**Engine:** Unreal Engine 5.8, Windows (Win64). The Unreal Engine 5.9 version is coming soon - Fab then delivers the matching plugin version for your engine.
 
 **Plugins** - enabled automatically together with GV Choppable Trees:
 
