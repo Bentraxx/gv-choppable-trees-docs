@@ -47,10 +47,15 @@ PATCHES = [
 ]
 
 # Nur Website (Plugin-Zip bleibt unveraendert, 08.12.2026): Megaplant-Liste + Blueprint-Aufruf ChopTree
-MEGAPLANTS = """
-## Choppable Megaplant trees
+MEGAPLANT_PAGE = """These trees of the Quixel **Megaplant library** were tested with *Make Choppable* and felled in game.
+Unlike the [Greenleaf Vision tree packs](gv-tree-packs.md), Megaplants do not ship chop data: select the listed trees in the
+Content Browser and run **Make Choppable** yourself (see [Making trees choppable](editor-tool.md)).
 
-These trees of the Quixel **Megaplant library** were tested with *Make Choppable* and felled in game:
+!!! tip "Select single trees, not the whole library"
+    Running *Check* or *Make Choppable* on the whole `Megaplant_Library` folder loads every tree in it, and trees
+    that are not cached yet are built first - this can take a very long time. Select only the trees you need.
+
+## Choppable Megaplant trees
 
 | Megaplant tree | UE 5.8 | UE 5.9 |
 |---|:---:|:---:|
@@ -72,10 +77,12 @@ These trees of the Quixel **Megaplant library** were tested with *Make Choppable
 | Norway Spruce 01_C | - | yes (rebuilt) |
 
 **8 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
-settings, which only the 5.9 version can do (see above).
+settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)).
+
+## Trees that are not in the list
 
 The other library trees are refused - most of them are young, thin trees (trunk diameter below 23 cm) or have more
-than one trunk. Run **Check** on a tree or folder to see the reason for every tree.
+than one trunk. Run **Check** on a single tree to see the reason.
 """
 
 CHOP_CALL = """
@@ -112,7 +119,7 @@ APPEND = {
         "    or newer (PVE graph)\"*, and *Make Choppable (Skip Rebuilt Trees)* is not shown. Trees with Nanite foliage\n"
         "    assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.\n"
         "    Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).\n"
-        + MEGAPLANTS,
+        + "\nWhich Quixel Megaplant trees are choppable in 5.8 and 5.9: see [Quixel Megaplant trees](megaplant-trees.md).\n",
     "4.2 Chop tree manager": CHOP_CALL,
 }
 
@@ -288,6 +295,8 @@ def main():
         new = add_figures(fname, fix_links(blockquote_to_admonition(new)))
         (OUT / fname).write_text(f"# {ptitle}\n\n{new}", encoding="utf-8")
         print("geschrieben:", fname)
+    (OUT / "megaplant-trees.md").write_text("# Quixel Megaplant trees\n\n" + MEGAPLANT_PAGE, encoding="utf-8")
+    print("geschrieben: megaplant-trees.md")
 
 
 if __name__ == "__main__":
