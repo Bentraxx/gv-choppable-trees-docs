@@ -71,6 +71,7 @@ nav:
       - Your own level: own-level.md
       - Making trees choppable: editor-tool.md
       - Tool reports: reports.md
+      - Greenleaf Vision tree packs: gv-tree-packs.md
   - Reference:
       - Chop Tree Sets: chop-tree-sets.md
       - Settings: settings.md

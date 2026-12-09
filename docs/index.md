@@ -18,7 +18,7 @@ trees choppable with a right-click.
 - Felled trees grow back after a time you set (or never)
 - Chop from any source - axe, explosion or your own logic - with [one Blueprint call](own-level.md#chopping-trees-from-your-own-blueprints)
 - Editor tool in the Content Browser context menu: **Check**, **Make Choppable** and **Register Pack Data**
-  (one click for Greenleaf Vision tree packs with ready-made chop data)
+  (one click for [Greenleaf Vision tree packs](gv-tree-packs.md) with ready-made chop data for 248 trees)
 - Works with [selected Quixel Megaplant trees](editor-tool.md#choppable-megaplant-trees) and your own skeletal PVE trees
 - Packaged games contain only the trees that are used in your maps
 
