@@ -65,10 +65,11 @@ version of the tree (`<tree>_Chop`):
 
 Rebuilding takes several minutes per tree: the tool exports the tree from its PVE graph several times - two test
 exports to straighten the trunk foot, then the new static mesh **and** the new skeletal mesh. Almost all of the time
-is these PVE exports and their Nanite builds, which run on the CPU. Example on an AMD Ryzen 9 7950X, both trees
-rebuilt with a straightened trunk foot: Aleppo Pine 01_B about 9 minutes, Aleppo Pine 01_C about 4 minutes. The
-first variant of a species takes longest; further variants of the same species reuse its already built parts. Trees
-that are choppable as they are skip all of this and are much faster.
+is these PVE exports and their Nanite builds, which run on the CPU. Examples on an AMD Ryzen 9 7950X (the original
+trees were already cached): Japanese Cypress 01_C (trunk foot straightened) and Norway Spruce 01_C (adjusted graph
+settings) under 1 minute each, Black Poplar 01_A (32 m, adjusted graph settings) about 4 minutes, Aleppo Pine 01_B
+(trunk foot straightened) about 9 minutes. The time depends on the tree and its PVE graph, not only on its size.
+Trees that are choppable as they are skip all of this and are much faster.
 
 The rebuilt tree is saved in
 `/Game/GVChoppableTrees/ProjectData/<Source>/Chop/<Species>/`. **Place it instead of the original** in your levels
