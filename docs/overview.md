@@ -1,6 +1,7 @@
 # Overview
 
-GV Choppable Trees lets players fell trees that were placed with PCG:
+GV Choppable Trees lets players fell procedural trees made with Epic's **Procedural Vegetation Editor (PVE)**
+and placed with PCG:
 
 - The player holds the chop button. Every hit deepens a **notch** on the side the player stands on. The notch is
     real geometry (12 segments around the trunk, 12 depth stages), so it can be seen from every side.
@@ -10,7 +11,7 @@ GV Choppable Trees lets players fell trees that were placed with PCG:
 - Everything is decided on the server and replicated to all clients.
 
 The plugin contains the gameplay system (Blueprints, materials, effects, sounds, animations), a demo, and an
-**editor tool** that converts your own skeletal mesh trees into choppable trees.
+**editor tool** that converts your own skeletal PVE trees into choppable trees.
 
 !!! info "Unreal Engine 5.8"
     The 5.8 version has the same gameplay, Greenleaf Vision pack support and editor tool, except that the tool

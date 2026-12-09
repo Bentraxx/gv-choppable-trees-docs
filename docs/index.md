@@ -1,6 +1,7 @@
 # Start Here
 
-**GV Choppable Trees** brings realistic, replicated tree felling to PCG-placed trees in Unreal Engine 5.8 (5.9 version coming soon).
+**GV Choppable Trees** brings realistic, replicated tree felling to procedural trees made with Epic's
+**Procedural Vegetation Editor (PVE)** and placed with PCG in Unreal Engine 5.8 (5.9 version coming soon).
 
 Hold the axe button, cut a notch into the trunk, and the tree falls with physics, leaves a stump and breaks into
 logs you can pick up. Everything is server-authoritative and works in multiplayer. An editor tool makes your own
