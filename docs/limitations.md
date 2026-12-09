@@ -4,7 +4,7 @@
     Scanned or hand-modelled trees without such rings are refused by *Check*.
 - Minimum trunk diameter 23 cm (adjustable, but the notch, stumps and animation are made for real trunks).
 - Straightening and rebuilding need the tree's **PVE graph** next to the mesh and are **only available in Unreal
-    Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplant library trees are choppable than in 5.9.
+    Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplants library trees are choppable than in 5.9.
 - Multi-trunk trees are not supported.
 - Windows (Win64) only.
 

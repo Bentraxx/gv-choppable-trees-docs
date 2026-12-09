@@ -43,11 +43,11 @@ PATCHES = [
      "the skipped trees can be converted later with *Make Choppable*. **Unreal Engine 5.9 only** (not shown in 5.8). |"),
     ("- Straightening and rebuilding need the tree's **PVE graph** next to the mesh.",
      "- Straightening and rebuilding need the tree's **PVE graph** next to the mesh and are **only available in Unreal\n"
-     "  Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplant library trees are choppable than in 5.9."),
+     "  Engine 5.9**. In 5.8 trees that need it are refused; fewer Megaplants library trees are choppable than in 5.9."),
 ]
 
 # Nur Website (Plugin-Zip bleibt unveraendert, 08.12.2026): Megaplant-Liste + Blueprint-Aufruf ChopTree
-MEGAPLANT_PAGE = """These trees of the Quixel **Megaplant library** were tested with *Make Choppable* and felled in game.
+MEGAPLANT_PAGE = """These trees of the Quixel **Megaplants library** were tested with *Make Choppable* and felled in game.
 Unlike the [Greenleaf Vision tree packs](gv-tree-packs.md), Megaplants do not ship chop data: select the listed trees in the
 Content Browser and run **Make Choppable** yourself (see [Making trees choppable](editor-tool.md)).
 
@@ -55,9 +55,9 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
     Running *Check* or *Make Choppable* on the whole `Megaplant_Library` folder loads every tree in it, and trees
     that are not cached yet are built first - this can take a very long time. Select only the trees you need.
 
-## Choppable Megaplant trees
+## Choppable Megaplants trees
 
-| Megaplant asset on Fab | Tree (asset name) | UE 5.8 | UE 5.9 |
+| Megaplants asset on Fab | Tree (asset name) | UE 5.8 | UE 5.9 |
 |---|---|:---:|:---:|
 | [Megaplants: Aleppo Pine](https://www.fab.com/listings/a441387b-c3e0-4982-82c4-5f661ccca6dd) | `Tree_Aleppo_Pine_01_A` | - | yes (rebuilt) |
 |  | `Tree_Aleppo_Pine_01_B` | yes | yes |
@@ -77,7 +77,7 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 |  | `Tree_Norway_Spruce_01_C` | - | yes (rebuilt) |
 
 **8 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
-settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplant name to open the asset on Fab.
+settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplants name to open the asset on Fab.
 
 ## Trees that are not in the list
 
@@ -119,7 +119,7 @@ APPEND = {
         "    or newer (PVE graph)\"*, and *Make Choppable (Skip Rebuilt Trees)* is not shown. Trees with Nanite foliage\n"
         "    assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.\n"
         "    Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).\n"
-        + "\nWhich Quixel Megaplant trees are choppable in 5.8 and 5.9: see [Quixel Megaplant trees](megaplant-trees.md).\n",
+        + "\nWhich Quixel Megaplants trees are choppable in 5.8 and 5.9: see [Quixel Megaplants trees](megaplant-trees.md).\n",
     "4.2 Chop tree manager": CHOP_CALL,
 }
 
@@ -295,7 +295,7 @@ def main():
         new = add_figures(fname, fix_links(blockquote_to_admonition(new)))
         (OUT / fname).write_text(f"# {ptitle}\n\n{new}", encoding="utf-8")
         print("geschrieben:", fname)
-    (OUT / "megaplant-trees.md").write_text("# Quixel Megaplant trees\n\n" + MEGAPLANT_PAGE, encoding="utf-8")
+    (OUT / "megaplant-trees.md").write_text("# Quixel Megaplants trees\n\n" + MEGAPLANT_PAGE, encoding="utf-8")
     print("geschrieben: megaplant-trees.md")
 
 

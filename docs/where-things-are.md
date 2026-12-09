@@ -28,7 +28,7 @@
 | `/Game/GVChoppableTrees/ProjectData/DT_ChopTreeProfiles_Project` | Your tree profiles (optional) |
 | `Saved/GVChoppableTrees/Reports/` | Tool reports |
 
-`<Source>` is the pack or library the tree comes from (for example `Megaplant` for the Megaplant library).
+`<Source>` is the pack or library the tree comes from (for example `Megaplant` for the Megaplants library).
 
 <figure markdown="span">
   ![GVChoppableTrees/ProjectData in your project, one folder per source.](assets/images/projectdata.png){ loading=lazy }

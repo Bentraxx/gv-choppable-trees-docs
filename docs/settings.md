@@ -55,7 +55,7 @@ in `/Game/GVChoppableTrees/ProjectData` > *Miscellaneous > Data Asset* > `PDA_Ch
 Profiles decide trees that the automatic check cannot decide alone: refuse a tree, always straighten it, or change
 graph values before the export.
 
-- Plugin table: `GVChoppableTrees Content/Data/DT_ChopTreeProfiles` (shipped, includes the Megaplant library).
+- Plugin table: `GVChoppableTrees Content/Data/DT_ChopTreeProfiles` (shipped, includes the Megaplants library).
 - Your own table: `/Game/GVChoppableTrees/ProjectData/DT_ChopTreeProfiles_Project` (row struct
     `S_ChopTreeProfile`). Your rows win over the plugin rows.
 

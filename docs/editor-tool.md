@@ -36,7 +36,7 @@ in `Saved/GVChoppableTrees/Reports/` of your project.
 The tool checks the shipped mesh first (cheap tests), before anything is exported:
 
 - **Single trunk** with a trunk diameter of at least **23 cm** in the chop zone (setting `MinTrunkDiameter`).
-- **Clean vertex rings** around the trunk in the chop zone (about 0.7 - 1.7 m), as procedural trees (PVE, Megaplant,
+- **Clean vertex rings** around the trunk in the chop zone (about 0.7 - 1.7 m), as procedural trees (PVE, Megaplants,
     Greenleaf Vision) have them. The notch meets the tree exactly on these rings.
 - An **upright trunk foot**. If the foot leans or is curved and the tree comes with its **PVE graph**, *Make
     Choppable* straightens the foot in a copy of the graph and **rebuilds** the tree (the crown stays unchanged).
@@ -48,7 +48,7 @@ The tool checks the shipped mesh first (cheap tests), before anything is exporte
 </figure>
 
 Some trees need special graph settings; these are stored in the **tree profile table** (see [Tree profiles](settings.md#tree-profiles)).
-The plugin ships profiles for the Megaplant library trees.
+The plugin ships profiles for the Megaplants library trees.
 
 ## As it is, or rebuilt
 
@@ -84,4 +84,4 @@ PVE graph differs from the shipped tree are still rebuilt; all other trees are c
     assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.
     Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).
 
-Which Quixel Megaplant trees are choppable in 5.8 and 5.9: see [Quixel Megaplant trees](megaplant-trees.md).
+Which Quixel Megaplants trees are choppable in 5.8 and 5.9: see [Quixel Megaplants trees](megaplant-trees.md).
