@@ -79,6 +79,13 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 **6 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
 settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplants name to open the asset on Fab.
 
+!!! info "Tested versions"
+    This list was tested with the Megaplants assets available in December 2026 (Unreal Engine 5.8 and 5.9). Epic Games
+    may change the Megaplants trees or the Procedural Vegetation Editor in future engine versions, which can affect
+    whether a tree is choppable. If a tree from this list no longer works after an engine or asset update, run
+    **Check** on it to see the reason and let us know on [Discord](https://discord.gg/MRJsRPE) - the tree profiles will
+    be updated with a plugin update where possible.
+
 ## Trees that are not in the list
 
 The other library trees are refused - most of them are young, thin trees (trunk diameter below 23 cm) or have more
