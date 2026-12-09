@@ -1141,6 +1141,10 @@
 <td>Python Editor Script Plugin must be enabled; restart the editor. Right-click on skeletal meshes or folders.</td>
 </tr>
 <tr>
+<td><em>"Ensure condition failed: CurrentBranchPoints.Num() &gt; 0"</em> while <em>Make Choppable</em> rebuilds a tree.</td>
+<td>Harmless. This check comes from Epic's Procedural Vegetation Editor during the PVE export: a branch without points is skipped and the export continues. Click <em>Dismiss</em> - the rebuilt tree is not affected (seen with Japanese Cypress 01_C).</td>
+</tr>
+<tr>
 <td><em>Make Choppable</em> reports "needs a PVE graph".</td>
 <td>The tree has to be re-exported but no PVE graph was found next to it.</td>
 </tr>
