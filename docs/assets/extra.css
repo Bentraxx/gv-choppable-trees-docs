@@ -12,3 +12,12 @@
   --md-default-fg-color--lighter: hsla(0, 0%, 70%, 1);
   --md-typeset-color:             hsla(0, 0%, 96%, 1);
 }
+
+/* Gruppierte Tabellen (z. B. Megaplant-Liste): Zeilen mit leerer erster Zelle gehoeren zur Gruppe darueber,
+   jede neue Gruppe bekommt oben eine kraeftige Trennlinie. Wirkt nur auf Tabellen mit leeren ersten Zellen. */
+.md-typeset table:not([class]):has(td:first-child:empty) tr:has(> td:first-child:not(:empty)) > td {
+  border-top: 2px solid var(--md-default-fg-color--lighter);
+}
+.md-typeset table:not([class]):has(td:first-child:empty) tr:first-child > td {
+  border-top: none;
+}
