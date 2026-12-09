@@ -13,8 +13,8 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 | Megaplants asset on Fab | Tree (asset name) | UE 5.8 | UE 5.9 |
 |---|---|:---:|:---:|
 | [Megaplants: Aleppo Pine](https://www.fab.com/listings/a441387b-c3e0-4982-82c4-5f661ccca6dd) | `Tree_Aleppo_Pine_01_A` | - | yes (rebuilt) |
-|  | `Tree_Aleppo_Pine_01_B` | - | yes (rebuilt) ¹ |
-|  | `Tree_Aleppo_Pine_01_C` | - | yes (rebuilt) ¹ |
+|  | `Tree_Aleppo_Pine_01_B` | - | yes (rebuilt) |
+|  | `Tree_Aleppo_Pine_01_C` | - | yes (rebuilt) |
 | [Megaplants: Baltic Pine](https://www.fab.com/listings/a2b04e81-5075-479f-a9d2-4940022f330a) | `Tree_Baltic_Pine_01_A` | yes | yes |
 |  | `Tree_Baltic_Pine_01_B` | yes | yes |
 |  | `Tree_Baltic_Pine_01_C` | - | yes (rebuilt) |
@@ -31,9 +31,6 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 
 **6 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
 settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplants name to open the asset on Fab.
-
-¹ Aleppo Pine 01_B and 01_C need a straightened trunk foot like 01_A; the rebuilt versions will be tested with the
-5.9 release of the plugin.
 
 ## Trees that are not in the list
 
