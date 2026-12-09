@@ -21,3 +21,13 @@
 .md-typeset table:not([class]):has(td:first-child:empty) tr:first-child > td {
   border-top: none;
 }
+
+/* Erste Spalte mit Fliesstext (z. B. Troubleshooting "Problem") darf umbrechen; Code-Namen (Pfade, Settings) bleiben
+   einzeilig. Sonst wird die erste Spalte so breit wie der laengste Satz und die zweite schrumpft. */
+.md-typeset table:not([class]) td:first-child:not(:has(code)) {
+  white-space: normal;
+  min-width: 11em;
+}
+.md-typeset table:not([class]):has(> thead > tr > th:nth-child(2):last-child):not(:has(td:first-child code)) td:first-child {
+  width: 30%;
+}
