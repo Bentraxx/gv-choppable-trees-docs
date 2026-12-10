@@ -63,9 +63,10 @@ version of the tree (`<tree>_Chop`):
 - **PVE graph differs from the shipped tree** - the PVE graph no longer produces the shipped tree (for example after you edited the
     graph).
 
-Rebuilding takes several minutes per tree: the tool exports the tree from its PVE graph several times - two test
-exports to straighten the trunk foot, then the new static mesh **and** the new skeletal mesh. Almost all of the time
-is these PVE exports and their Nanite builds, which run on the CPU. Examples on an AMD Ryzen 9 7950X (the original
+Rebuilding takes from under a minute to several minutes per tree: the tool exports the tree from its PVE graph
+again - the new static mesh **and** the new skeletal mesh, and if the trunk foot has to be straightened, two test
+exports before that. Almost all of the time is these PVE exports and their Nanite builds, which run on the CPU.
+Examples on an AMD Ryzen 9 7950X (the original
 trees were already cached): Japanese Cypress 01_C (trunk foot straightened) and Norway Spruce 01_C (adjusted graph
 settings) under 1 minute each, Black Poplar 01_A (32 m, adjusted graph settings) about 4 minutes, Aleppo Pine 01_B
 (trunk foot straightened) about 9 minutes. The time depends on the tree and its PVE graph, not only on its size.
