@@ -20,6 +20,7 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 |  | `Tree_Baltic_Pine_01_C` | - | yes (rebuilt) |
 | [Megaplants: Black Alder](https://www.fab.com/listings/9257b627-e37a-4112-82c7-4a99c1a8aec6) | `Tree_Black_Alder_01_D` | - | yes (rebuilt) |
 | [Megaplants: Black Poplar](https://www.fab.com/listings/6b22075c-53b6-4973-a6a5-9f4ccd6a72a8) | `Tree_Black_Poplar_01_A` | - | yes (rebuilt) |
+|  | `Tree_Black_Poplar_01_B` | - | yes (rebuilt) |
 | [Megaplants: English Oak](https://www.fab.com/listings/83642c38-7661-4df1-8629-0422e1898d26) | `Tree_English_Oak_Forest_01_A` | yes | yes |
 | [Megaplants: European Beech](https://www.fab.com/listings/cefe5722-9c31-4aa2-9ee2-e5426610d5e6) | `Tree_European_Beech_01_A` | yes | yes |
 |  | `Tree_European_Beech_01_B` | yes | yes |
@@ -29,7 +30,7 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 | [Megaplants: Norway Spruce](https://www.fab.com/listings/f87364c9-10a2-4834-8566-a0291c717758) | `Tree_Norway_Spruce_01_A` | - | yes (rebuilt) |
 |  | `Tree_Norway_Spruce_01_C` | - | yes (rebuilt) |
 
-**6 trees in Unreal Engine 5.8, 16 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
+**6 trees in Unreal Engine 5.8, 17 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
 settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplants name to open the asset on Fab.
 
 !!! info "Tested versions"

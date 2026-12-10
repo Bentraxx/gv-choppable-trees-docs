@@ -85,11 +85,18 @@ To convert many trees quickly, use **Make Choppable (Skip Rebuilt Trees)**: it s
 straighten the trunk foot or with adjusted graph settings and lists them, so you can convert them later. Trees whose
 PVE graph differs from the shipped tree are still rebuilt; all other trees are converted as they are.
 
+**Choppable Megaplants trees.** These 17 trees of the Quixel Megaplants library were tested with *Make Choppable*
+and felled in game: Aleppo Pine 01_A, 01_B and 01_C (rebuilt), Baltic Pine 01_A and 01_B, Baltic Pine 01_C (rebuilt),
+Black Alder 01_D (rebuilt), Black Poplar 01_A and 01_B (rebuilt), English Oak Forest 01_A, European Beech 01_A and 01_B,
+Japanese Cypress 01_A, Japanese Cypress 01_B and 01_C (rebuilt), Norway Spruce 01_A and 01_C (rebuilt). The other
+library trees are refused - most of them are young, thin trees (trunk diameter below 23 cm) or have more than one
+trunk. Run **Check** on a single tree to see the reason. Select single trees, not the whole `Megaplant_Library`
+folder: every selected tree is loaded, and trees that are not cached yet are built first. Which trees work in
+Unreal Engine 5.8 and 5.9, with links to the Megaplants assets on Fab: see [Quixel Megaplants trees](megaplant-trees.md).
+
 !!! info "Unreal Engine 5.8"
     Rebuilding a tree needs the scripting interface of the Procedural Vegetation Editor, which exists from Unreal
     Engine 5.9. In 5.8 trees are never rebuilt: trees that would need it are refused with *"needs Unreal Engine 5.9
     or newer (PVE graph)"*, and *Make Choppable (Skip Rebuilt Trees)* is not shown. Trees with Nanite foliage
     assemblies (Megaplants) get a static mesh copy of their skeletal mesh with the same assemblies.
     Greenleaf Vision packs are not affected - their chop data is ready-made (*Register Pack Data*).
-
-Which Quixel Megaplants trees are choppable in 5.8 and 5.9: see [Quixel Megaplants trees](megaplant-trees.md).

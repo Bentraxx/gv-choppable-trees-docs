@@ -45,7 +45,6 @@ the level does not matter.
   <figcaption><code>BP_ChopTreeManager</code> in the demo map and its settings.</figcaption>
 </figure>
 
-
 ## Chopping trees from your own Blueprints
 
 The axe is only one way to fell a tree. Any source - an explosion, a rocket, a vehicle or your own game logic - can
