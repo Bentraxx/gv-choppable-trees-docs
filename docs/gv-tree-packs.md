@@ -5,7 +5,7 @@
 Every pack also contains the PCG graph `Wind_Example_PCG_TrunkCollision_Choppable`, which places exactly these trees together with their trunk colliders.
 
 !!! info "Pack version"
-    The chop data is part of the **Unreal Engine 5.8 version** of the packs. Packs that also support UE 5.7 ship the chop data and the trunk collision only in their 5.8 version.
+    The chop data is part of the **Unreal Engine 5.8 and 5.9 versions** of the packs. Packs that also support UE 5.7 do not include the chop data and the trunk collision in their 5.7 version.
 
 The packs are sold separately - [browse the tree packs on Fab](https://bit.ly/3YhEj1z).
 
