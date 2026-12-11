@@ -34,8 +34,8 @@ NOTE_58 = '!!! info "Unreal Engine 5.8"\n'
 # (alter Text, neuer Text) - jede Ersetzung muss genau einmal greifen
 PATCHES = [
     ("**Engine:** Unreal Engine 5.9, Windows (Win64).",
-     "**Engine:** Unreal Engine 5.8, Windows (Win64). The Unreal Engine 5.9 version is coming soon - Fab then delivers "
-     "the matching plugin version for your engine."),
+     "**Engine:** Unreal Engine 5.8 or 5.9, Windows (Win64). Fab delivers the matching plugin version for your engine; "
+     "the 5.9 version adds extra features (marked in this documentation)."),
     ("The tool also uses PVE graphs to straighten or rebuild PVE trees. |",
      "The tool also uses PVE graphs to straighten or rebuild PVE trees (Unreal Engine 5.9 only). |"),
     ("marked *Experimental* in UE 5.9.", "marked *Experimental* in UE 5.8 and 5.9."),
