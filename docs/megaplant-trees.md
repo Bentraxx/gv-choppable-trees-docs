@@ -30,7 +30,7 @@ Content Browser and run **Make Choppable** yourself (see [Making trees choppable
 | [Megaplants: Norway Spruce](https://www.fab.com/listings/f87364c9-10a2-4834-8566-a0291c717758) | `Tree_Norway_Spruce_01_A` | - | yes (rebuilt) |
 |  | `Tree_Norway_Spruce_01_C` | - | yes (rebuilt) |
 
-**6 trees in Unreal Engine 5.8, 17 in 5.9.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
+**17 trees in Unreal Engine 5.9, 6 in 5.8.** Trees marked *rebuilt* need a straightened trunk foot or adjusted graph
 settings, which only the 5.9 version can do (see [As it is, or rebuilt](editor-tool.md#as-it-is-or-rebuilt)). The tool saves a rebuilt tree as `<asset name>_Chop` - place it instead of the original. Click a Megaplants name to open the asset on Fab.
 
 !!! info "Tested versions"
