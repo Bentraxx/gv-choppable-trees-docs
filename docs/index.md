@@ -7,6 +7,8 @@ Hold the axe button, cut a notch into the trunk, and the tree falls with physics
 logs you can pick up. Everything is server-authoritative and works in multiplayer. An editor tool makes your own
 trees choppable with a right-click.
 
+**Get it on Fab:** [GV Choppable Trees – Realistic Felling for Procedural PVE Trees (Multiplayer)](https://www.fab.com/listings/bd0cfacf-ab7f-42ea-81a6-f45ba071da54)
+
 ![GV Choppable Trees - chopping a notch into a pine trunk](assets/images/hero.jpg)
 
 ## Features
