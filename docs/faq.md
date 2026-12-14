@@ -4,6 +4,19 @@ Questions people asked after the release, on YouTube, Reddit, X and Discord.
 
 ## General
 
+### Can I make my own PVE trees choppable?
+
+Yes, if they are **skeletal mesh trees** with a **single trunk** of at least **23 cm** diameter, no branches or
+assemblies hanging into the chop zone and an **upright trunk foot**. Trees built with the Procedural Vegetation
+Editor have the clean vertex rings around the trunk that the notch needs by default.
+
+Right-click the trees in the Content Browser, run **Check** first, then **Make Choppable**, and place them with PCG
+as usual. Your original assets are never changed. In **Unreal Engine 5.9** the tool can also rebuild trees with a
+leaning trunk foot from their PVE graph; in 5.8 those trees are refused. Static mesh trees and multi-trunk trees are
+not supported.
+
+Details: [Making trees choppable](editor-tool.md#what-makes-a-tree-choppable).
+
 ### What does PVE mean here?
 
 **PVE** is the **Procedural Vegetation Editor** in Unreal Engine, Epic's tool for building trees procedurally - not
