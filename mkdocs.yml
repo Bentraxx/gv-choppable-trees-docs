@@ -80,6 +80,7 @@ nav:
       - Multiplayer: multiplayer.md
       - Where things are: where-things-are.md
   - Help:
+      - FAQ: faq.md
       - Limitations and performance: limitations.md
       - Troubleshooting: troubleshooting.md
       - Credits: credits.md
