@@ -2,6 +2,27 @@
 
 Questions people asked after the release, on YouTube, Reddit, X and Discord.
 
+**General**
+
+- [Can I make my own PVE trees choppable?](#can-i-make-my-own-pve-trees-choppable)
+- [What does PVE mean here?](#what-does-pve-mean-here)
+- [Does it work in first person?](#does-it-work-in-first-person)
+- [Can I use my own effects and sounds?](#can-i-use-my-own-effects-and-sounds)
+
+**Chopping**
+
+- [Can two players chop the same tree from opposite sides?](#can-two-players-chop-the-same-tree-from-opposite-sides)
+- [What if my character stands higher or lower than the tree?](#what-if-my-character-stands-higher-or-lower-than-the-tree)
+- [Do felled trees grow back?](#do-felled-trees-grow-back)
+- [Does the stump stay after the tree falls? Does it keep the notch I chopped?](#does-the-stump-stay-after-the-tree-falls-does-it-keep-the-notch-i-chopped)
+- [Why does the falling trunk end in a point while the stump is flat?](#why-does-the-falling-trunk-end-in-a-point-while-the-stump-is-flat)
+
+**Not included (yet)**
+
+- [Does the fall direction take slope or the lean of the tree into account?](#does-the-fall-direction-take-slope-or-the-lean-of-the-tree-into-account)
+- [Do the branches move when the tree hits the ground?](#do-the-branches-move-when-the-tree-hits-the-ground)
+- [Does it use Chaos Destruction?](#does-it-use-chaos-destruction)
+
 ## General
 
 ### Can I make my own PVE trees choppable?
