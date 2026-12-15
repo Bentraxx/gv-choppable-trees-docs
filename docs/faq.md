@@ -54,6 +54,12 @@ character glides into the right chop position in front of the trunk. Your charac
 level with the trunk. If it stands far above it (for example on a rock), the trace misses the trunk and nothing
 happens.
 
+### Do felled trees grow back?
+
+They can. By default, a felled tree grows back at the same spot after a set time. You choose the time with `RespawnDelay` on the
+`BP_ChopTreeManager` in your level (300 s by default, the demo map uses 15 s), or set it to **0** so felled trees
+never come back. The tree simply reappears, even if someone is looking. See [Settings](settings.md#chop-tree-manager).
+
 ### Does the stump stay after the tree falls? Does it keep the notch I chopped?
 
 The stump stays where the tree stood until the tree grows back (`RespawnDelay`, 300 s by default, 0 = never).
